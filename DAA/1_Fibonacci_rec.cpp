@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int stepCount = 0; // global variable to count steps
+
+// Recursive Fibonacci with step count
+int fibonacci(int n) {
+    stepCount++; // counting each function call as one step
+
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main() {
+    int n;
+    cout << "Enter the number of terms: ";
+    cin >> n;
+
+    cout << "Fibonacci Series: ";
+    for (int i = 0; i < n; i++) {
+        cout << fibonacci(i) << " ";
+    }
+
+    cout << "\nTotal Step Count: " << stepCount << endl;
+    return 0;
+}
